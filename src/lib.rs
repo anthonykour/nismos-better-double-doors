@@ -1,5 +1,6 @@
 //! Nismo's Better Double Doors — Nismo6921
-use mod_api::{self, BlockState, BlockUpdateFlags, Flow, Hooks, HostSide, LevelRef,
+use mod_api::{self, Command, ConfigPath, RegisterCommandsEvent, RegisteredPlayerCommandEvent, Text,
+    BlockState, BlockUpdateFlags, Flow, Hooks, HostSide, LevelRef,
     RightClickBlockEvent, ServerHost, ServerTickEvent, ServerTickPhase, ServerStoppedEvent};
 use std::sync::Mutex;
 
@@ -15,7 +16,24 @@ struct Pending {
 }
 
 #[derive(Default)]
-struct Mod { queue: Mutex<Vec<Pending>> }
+struct Mod {
+    queue: Mutex<Vec<Pending>>,
+    enabled: Mutex<Option<bool>>,
+}
+
+fn setting_path() -> ConfigPath {
+    ConfigPath::new("pairing.txt").expect("valid relative path")
+}
+
+impl Mod {
+    fn pairing(&self, host: &dyn ServerHost) -> bool {
+        if let Some(value) = *self.enabled.lock().unwrap() { return value; }
+        let value = host.world_data_files().read(&setting_path())
+            .is_ok_and(|bytes| bytes.trim_ascii() == b"on");
+        *self.enabled.lock().unwrap() = Some(value);
+        value
+    }
+}
 
 fn wooden(name: &str) -> bool {
     matches!(name.strip_prefix("minecraft:").and_then(|s|s.strip_suffix("_door")),
@@ -84,9 +102,48 @@ fn prepare(host: &dyn ServerHost, id: u128, mut pos: Pos) -> Option<Pending> {
 
 #[mod_api::horizon_mod]
 impl Hooks for Mod {
+    fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
+        for name in ["doubledoors", "doubledoors on", "doubledoors off", "doubledoors status"] {
+            event.commands.push(Command::new(name));
+        }
+    }
+
+    fn registered_player_command(&self, host: &mut dyn ServerHost, event: &mut RegisteredPlayerCommandEvent<'_>) -> Flow {
+        let mut args = event.raw.split_whitespace();
+        if args.next() != Some("doubledoors") { return Flow::Continue; }
+        let player = event.player;
+        let message = if player.permission_level(host).unwrap_or(0) < 2 {
+            "Changing world settings requires operator level 2."
+        } else {
+            let old = self.pairing(host);
+            let next = match (args.next(), args.next()) {
+                (None, None) => Some(!old),
+                (Some("on"), None) => Some(true),
+                (Some("off"), None) => Some(false),
+                (Some("status"), None) => None,
+                _ => {
+                    let _ = player.tell(host, Text::literal("Usage: /doubledoors [on|off|status]"));
+                    return Flow::Cancel;
+                }
+            };
+            if let Some(on) = next {
+                let value: &[u8] = if on { b"on" } else { b"off" };
+                if host.world_data_files().write(&setting_path(), value).is_err() {
+                    "Could not save the setting. Pairing is unchanged."
+                } else {
+                    *self.enabled.lock().unwrap() = Some(on);
+                    if !on { self.queue.lock().unwrap().clear(); }
+                    if on { "Double doors ON for this world." } else { "Double doors OFF for this world." }
+                }
+            } else if old { "Double doors ON for this world." } else { "Double doors OFF for this world." }
+        };
+        let _ = player.tell(host, Text::literal(message));
+        Flow::Cancel
+    }
+
     fn right_click_block(&self, host: HostSide, event: &mut RightClickBlockEvent<'_>) -> Flow {
         if let HostSide::Server(server) = host {
-            if !event.cancelled {
+            if !event.cancelled && self.pairing(server) {
                 if let Some(job) = prepare(server,event.click.player,event.click.pos) {
                     self.queue.lock().unwrap().push(job);
                 }
@@ -110,6 +167,7 @@ impl Hooks for Mod {
     }
 
     fn server_stopped(&self, _host: &mut dyn ServerHost, _event: &mut ServerStoppedEvent) {
+        *self.enabled.lock().unwrap() = None;
         self.queue.lock().unwrap().clear();
     }
 }

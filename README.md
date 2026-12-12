@@ -1,10 +1,12 @@
 # Nismo's Better Double Doors
 
-**Nismo6921** · v1.0.0 · Horizon Nightly 2026-12-06 (`11cd443`) · Minecraft 26.3
+**Nismo6921** · v1.0.1 · Horizon Nightly 2026-12-06 (`11cd443`) · Minecraft 26.3
 
-[Download nismos_better_double_doors.hmod](https://github.com/anthonykour/nismos-better-double-doors/releases/download/v1.0.0/nismos_better_double_doors.hmod) · [Report a problem](https://github.com/anthonykour/nismos-better-double-doors/issues/new)
+[Download nismos_better_double_doors.hmod](https://github.com/anthonykour/nismos-better-double-doors/releases/download/v1.0.1/nismos_better_double_doors.hmod) · [Report a problem](https://github.com/anthonykour/nismos-better-double-doors/issues/new)
 
-Click either leaf of a matching pair of wooden doors to open or close both. Hold Sneak (Shift by default) to operate one door independently. No commands or configuration are required.
+**Pairing starts OFF in every world.** An operator with permission level 2 or higher can use `/doubledoors on`, `/doubledoors off`, `/doubledoors status`, or `/doubledoors` to toggle. The setting applies to everyone in this world and survives restarts. With commands disabled, close the world and put `on` in `horizon-mod-data/nismos_better_double_doors/pairing.txt` inside the world save. Create the directories if necessary. Remove the file while the world is closed to reset it.
+
+Once enabled, click either leaf of a matching pair of wooden doors to open or close both. Hold Sneak (Shift by default) to operate one door independently.
 
 ## Which doors pair?
 
@@ -21,7 +23,7 @@ The host checks that the original click changed the first door before updating t
    mod.nismos_better_double_doors:true
    ```
 
-3. Restart Horizon and check **Options → Mods**. Try a matching pair of oak doors in a test world.
+3. Restart Horizon and check **Options → Mods**. Test a pair of oak doors before and after enabling pairing.
 
 The default Linux instance path used for development is `~/.local/share/horizon/`. The host must run the mod. Other nightlies and dedicated servers have not been verified.
 
@@ -41,7 +43,7 @@ cargo horizon-mod fits target/horizon-mod/nismos_better_double_doors.hmod --buil
 
 ## Multiplayer notice
 
-Pairing is automatic on hosts running the mod. Sneak to operate one door. A partner door can change without a separate claim or lock check. Test protections before multiplayer use. Some servers may disallow this feature or flag it through anti-cheat. Check the server rules before use.
+Pairing is off until the host or an operator enables it for the world. Sneak to operate one door. A partner door can change without a separate claim or lock check. Test protections before multiplayer use. Some servers may disallow this feature or flag it through anti-cheat. Check the server rules before use.
 
 ## License
 

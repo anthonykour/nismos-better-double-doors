@@ -1,7 +1,7 @@
 id = "nismos_better_double_doors"
 name = "Nismo's Better Double Doors"
-version = "1.0.0"
-description = "Open and close paired wooden doors together. Sneak to use one door."
+version = "1.0.1"
+description = "Off by default. Operators can enable paired wooden doors with /doubledoors on. Sneak to use one door."
 authors = ["Nismo6921"]
 # A wasm mod: Rust in src/, built to mod.wasm by `cargo horizon-mod build --wasm` against the SDK build Cargo.toml pins, beside data/ and assets/.
 api = "0.2"
@@ -10,5 +10,5 @@ side = "both"
 capabilities = ["registries"]
 
 [wasm]
-sha512 = "1278f370cecdc5d82f23602c0d93378223ebf82fd797f14750f789d505d7883139378d50653b3284af3d551e53d38f3d90d7421094b856a45a71019c25854c05"
+sha512 = "489c6c79b3f89bd7c6156ad6e8410353af3e3d12aab5184c72ae6134b81003116c271e8db09efea198afeada062c4ee3dfc78fcef40fa7c3ba81b22b53f45380"
 toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
