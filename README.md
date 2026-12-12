@@ -1,2 +1,40 @@
-# nismos-better-double-doors
-Nismo's Better Double Doors by Nismo6921 for Horizon Nightly 2026-12-06. Open paired wooden doors together or sneak-click to operate one door.
+# Nismo's Better Double Doors
+
+**Nismo6921** · v1.0.0 · Horizon Nightly 2026-12-06 (`11cd443`) · Minecraft 26.3
+
+[Download nismos_better_double_doors.hmod](https://github.com/anthonykour/nismos-better-double-doors/releases/download/v1.0.0/nismos_better_double_doors.hmod) · [Report a problem](https://github.com/anthonykour/nismos-better-double-doors/issues/new)
+
+Click either leaf of a matching pair of wooden doors to open or close both. Hold Sneak (Shift by default) to operate one door independently. No commands or configuration are required.
+
+## Which doors pair?
+
+Place two doors of the same vanilla wood type side by side, facing the same way with opposite hinges. Either half of either door works. If the doors are out of sync, the partner follows the clicked door's new state. Single doors, powered doors, copper doors and iron doors are excluded.
+
+The host checks that the original click changed the first door before updating the second. The second block is changed directly. **Test independent locks and claim protections before using this on a shared server.** A separate permission check on the partner door is not guaranteed.
+
+## Installation
+
+1. Close Horizon. Put `nismos_better_double_doors.hmod` in the instance's `horizon-mods/` directory. Keep only one copy.
+2. Open `horizon-mods.txt` next to `options.txt`. Add or update this line.
+
+   ```text
+   mod.nismos_better_double_doors:true
+   ```
+
+3. Restart Horizon and check **Options → Mods**. Try a matching pair of oak doors in a test world.
+
+The default Linux instance path used for development is `~/.local/share/horizon/`. The host must run the mod. Other nightlies and dedicated servers have not been verified.
+
+## Build from source
+
+Use the matching Horizon SDK and Rust 1.99.1. From the repository root in fish:
+
+```fish
+rustup toolchain install 1.99.1 --component rust-src --target wasm32-unknown-unknown
+rustup override set 1.99.1
+set sdk 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be
+cargo install --locked --git https://gitlab.com/horizon-rust/horizon --rev $sdk cargo-horizon-mod
+set -gx HORIZON_SDK_BASE https://dl.playhorizon.dev
+cargo horizon-mod build --wasm
+cargo horizon-mod fits target/horizon-mod/nismos_better_double_doors.hmod --build $sdk
+```
