@@ -38,3 +38,11 @@ set -gx HORIZON_SDK_BASE https://dl.playhorizon.dev
 cargo horizon-mod build --wasm
 cargo horizon-mod fits target/horizon-mod/nismos_better_double_doors.hmod --build $sdk
 ```
+
+## Multiplayer notice
+
+Pairing is automatic on hosts running the mod. Sneak to operate one door. A partner door can change without a separate claim or lock check. Test protections before multiplayer use. Some servers may disallow this feature or flag it through anti-cheat. Check the server rules before use.
+
+## License
+
+© 2026 Nismo6921 · [CC BY-NC-SA 4.0](LICENSE) for the original mod code and documentation. Third-party components retain their own licenses. See [NOTICE.md](NOTICE.md).
