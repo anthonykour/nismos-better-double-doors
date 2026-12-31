@@ -1,10 +1,8 @@
 # Nismo's Better Double Doors
 
-**Build candidate 1.0.2** — Pending gameplay testing.
-
 **Nismo6921** · v1.0.2 · Horizon Nightly 2026-12-30 (`66610a2`) · Minecraft 26.4.1
 
-[Previous published release](https://github.com/anthonykour/nismos-better-double-doors/releases/download/v1.0.1/nismos_better_double_doors.hmod) · [Report a problem](https://github.com/anthonykour/nismos-better-double-doors/issues/new)
+[Download 1.0.2](https://github.com/anthonykour/nismos-better-double-doors/releases/download/v1.0.2/nismos_better_double_doors.hmod) · [Report a problem](https://github.com/anthonykour/nismos-better-double-doors/issues/new)
 
 **Pairing starts OFF in every world.** An operator with permission level 2 or higher can use `/doubledoors on`, `/doubledoors off`, `/doubledoors status`, or `/doubledoors` to toggle. The setting applies to everyone in this world and survives restarts. With commands disabled, close the world and put `on` in `horizon-mod-data/nismos_better_double_doors/pairing.txt` inside the world save. Create the directories if necessary. Remove the file while the world is closed to reset it.
 
