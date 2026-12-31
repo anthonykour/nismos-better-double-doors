@@ -1,0 +1,32 @@
+name: Publish verified nismos_better_double_doors v1.0.2
+on:
+  push:
+    branches: ['publish/v1.0.2-66610a2']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'anthonykour/nismos-better-double-doors'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify, publish and download the release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo '3e21dc244c9c8e7f0c20f378b4ff10c67988bc8bafa3289d8416dd156a42ba59  nismos_better_double_doors.hmod' > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          unzip -tq nismos_better_double_doors.hmod
+          for path in Cargo.toml Cargo.lock src/lib.rs horizon-mod.toml; do
+            unzip -p nismos_better_double_doors.hmod "$path" | cmp - "$path"
+          done
+          gh release create v1.0.2 nismos_better_double_doors.hmod SHA256SUMS --target ad146b1686771e2164d9c12e891f484e8af1080c --title "Nismo's Better Double Doors 1.0.2" --notes-file release-notes.md
+          mkdir verify
+          gh release download v1.0.2 -D verify -p nismos_better_double_doors.hmod
+          (cd verify && sha256sum -c ../SHA256SUMS)
+          gh release view v1.0.2 --json url,isDraft,isPrerelease,assets --jq '[.url,.isDraft,.isPrerelease,.assets[].name]'
+          echo "Verified 3e21dc244c9c8e7f0c20f378b4ff10c67988bc8bafa3289d8416dd156a42ba59"
