@@ -2,7 +2,7 @@
 
 **Build candidate 1.0.2** — Pending gameplay testing.
 
-**Nismo6921** · v1.0.2 · Horizon Nightly 2026-12-25 (`0342a42`) · Minecraft 26.4.1
+**Nismo6921** · v1.0.2 · Horizon Nightly 2026-12-30 (`66610a2`) · Minecraft 26.4.1
 
 [Previous published release](https://github.com/anthonykour/nismos-better-double-doors/releases/download/v1.0.1/nismos_better_double_doors.hmod) · [Report a problem](https://github.com/anthonykour/nismos-better-double-doors/issues/new)
 
@@ -36,7 +36,7 @@ Use the matching Horizon SDK and Rust 1.99.1. From the repository root in fish:
 ```fish
 rustup toolchain install 1.99.1 --component rust-src --target wasm32-unknown-unknown
 rustup override set 1.99.1
-set sdk 0342a42bd8279d6d5ba4b06ef6f3271b797f5667
+set sdk 66610a21ef0f07dd79a9c333f58d96a10c3b4186
 cargo install --locked --git https://github.com/horizon-rust/horizon --rev $sdk cargo-horizon-mod
 set -e HORIZON_SDK_BASE
 cargo horizon-mod build --wasm
