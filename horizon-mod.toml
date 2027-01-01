@@ -9,6 +9,3 @@ side = "both"
 # registries: "May add blocks, items, mob effects and entity types to your worlds".
 capabilities = ["registries"]
 
-[wasm]
-sha512 = "46bc29727e341a2dcc67af3387401ff0130b3c627eb51975fdc14394e7eedb7c1538b979f990a92f514967be7ed10bcb45cee322e45e29e02fae75f7e06c504d"
-toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
